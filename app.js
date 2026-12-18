@@ -38,7 +38,7 @@
       var label = document.createElement('label');
       label.className = 'opcao';
       var input = document.createElement('input');
-      input.type = 'radio'; input.name = 'problema'; input.value = nome; input.id = 'problema-' + i;
+      input.type = 'checkbox'; input.name = 'problema'; input.value = nome; input.id = 'problema-' + i;
       var span = document.createElement('span');
       span.textContent = nome;
       label.appendChild(input); label.appendChild(span);
@@ -233,9 +233,9 @@
       mostrarErro('erro-fotos', 'Junte pelo menos uma foto do problema.');
       primeiro = primeiro || $('botao-foto');
     }
-    var problema = document.querySelector('input[name="problema"]:checked');
-    if (!problema) {
-      mostrarErro('erro-problema', 'Escolha o tipo de problema.');
+    var problemas = Array.prototype.map.call(document.querySelectorAll('input[name="problema"]:checked'), function (i) { return i.value; });
+    if (!problemas.length) {
+      mostrarErro('erro-problema', 'Escolha pelo menos um tipo de problema.');
       primeiro = primeiro || $('lista-problemas');
     }
     if (!$('campo-percurso').value) {
@@ -255,7 +255,7 @@
       if (foco.focus) foco.focus({ preventScroll: true });
       return null;
     }
-    return { problema: problema.value, percurso: $('campo-percurso').value, email: email, fotos: prontas };
+    return { problemas: problemas, percurso: $('campo-percurso').value, email: email, fotos: prontas };
   }
 
   // ---------- Envio ----------
@@ -280,7 +280,8 @@
         id: id,
         dispositivo: dispositivo(),
         criadoEm: new Date().toISOString(),
-        problema: dados.problema,
+        problemas: dados.problemas,
+        problema: dados.problemas.join(', '),   // texto para o resumo «Os seus avisos»
         percurso: dados.percurso,
         nota: $('campo-nota').value.trim().slice(0, 500),
         email: dados.email,
