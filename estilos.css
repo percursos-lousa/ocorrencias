@@ -1,0 +1,168 @@
+:root {
+  --brand: #004e42;
+  --brand-dark: #00392f;
+  --gold: #cab64b;
+  --mint: #e4f1eb;
+  --background: #f5f8f6;
+  --surface: #fff;
+  --border: #dce7e1;
+  --text: #192e28;
+  --muted: #4a6259;
+  --error: #8d2932;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--background);
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px calc(14px) max(18px, env(safe-area-inset-left));
+  background: var(--brand);
+  color: #fff;
+}
+.logo { width: 64px; height: auto; flex: none; }
+.topo-sub { margin: 0; font-size: 14px; color: var(--gold); letter-spacing: .02em; }
+.topo h1 { margin: 2px 0 0; font-size: 22px; line-height: 1.2; }
+
+main { max-width: 560px; margin: 0 auto; padding: 16px 16px 40px; }
+
+.intro { margin: 4px 0 16px; }
+
+.bloco {
+  margin: 0 0 14px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  min-width: 0;
+}
+legend, .legenda {
+  display: block;
+  margin: 0 0 8px;
+  padding: 0;
+  font-weight: 700;
+  font-size: 17px;
+}
+fieldset.bloco legend { float: left; width: 100%; }
+fieldset.bloco legend + * { clear: both; }
+.num {
+  display: inline-grid;
+  place-items: center;
+  width: 26px; height: 26px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-size: 14px;
+}
+.obrig, .opc { font-weight: 400; color: var(--muted); font-size: 14px; }
+.ajuda { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+.contador { text-align: right; }
+.rodape { margin-top: 14px; text-align: center; }
+
+.escondido { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.armadilha { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+.botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 2px solid var(--brand);
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+.botao-principal { background: var(--brand); color: #fff; }
+.botao-principal:hover { background: var(--brand-dark); }
+.botao-principal:disabled { opacity: .6; cursor: progress; }
+.botao-sec { background: var(--mint); color: var(--brand-dark); margin-top: 10px; }
+.botao-sec.desativado { opacity: .5; pointer-events: none; }
+.botao:focus-visible, .botao-sec:focus-within, select:focus-visible, input:focus-visible, textarea:focus-visible, .opcao input:focus-visible + span {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.fotos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.fotos:empty { display: none; }
+.fotos li { position: relative; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: var(--mint); }
+.fotos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fotos .remover {
+  position: absolute; top: 4px; right: 4px;
+  width: 34px; height: 34px;
+  border: 0; border-radius: 50%;
+  background: rgba(0, 0, 0, .65); color: #fff;
+  font-size: 20px; line-height: 1; cursor: pointer;
+}
+.fotos .a-processar { display: grid; place-items: center; font-size: 13px; color: var(--muted); text-align: center; padding: 6px; }
+
+.opcoes { display: grid; gap: 8px; }
+.opcao { display: block; cursor: pointer; }
+.opcao input { position: absolute; opacity: 0; }
+.opcao span {
+  display: block;
+  padding: 12px 14px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.opcao input:checked + span { border-color: var(--brand); background: var(--mint); font-weight: 700; }
+.opcao input:checked + span::before { content: "✓ "; color: var(--brand); }
+
+select, input[type="email"], textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+}
+textarea { resize: vertical; }
+
+.gps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 10px 12px; border-radius: 10px; background: var(--mint); }
+.gps.ok { background: #dff3e6; }
+.gps.falhou { background: #fbeaec; }
+.ligacao { border: 0; padding: 4px 0; background: none; color: var(--brand); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+
+.erro { margin: 8px 0 0; color: var(--error); font-weight: 600; font-size: 15px; }
+.erro-geral { padding: 10px 12px; border-radius: 10px; background: #fbeaec; margin-bottom: 12px; }
+.com-erro { border-color: var(--error) !important; }
+
+.sucesso { text-align: center; padding: 28px 18px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
+.sucesso-icone { margin: 0 auto 8px; width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; background: var(--brand); color: #fff; font-size: 34px; }
+.sucesso h2 { margin: 0 0 8px; }
+.referencia { font-size: 26px; font-weight: 800; letter-spacing: .04em; color: var(--brand); margin: 4px 0 16px; }
+
+.painel { margin: 0 0 14px; padding: 12px 14px; border-radius: var(--radius); background: var(--surface); border: 2px solid var(--gold); }
+.painel h2 { margin: 0 0 8px; font-size: 17px; }
+.avisos { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.avisos li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; padding: 8px 0; border-top: 1px solid var(--border); font-size: 15px; }
+.avisos li:first-child { border-top: 0; padding-top: 0; }
+.aviso-estado { font-weight: 700; }
+.aviso-estado.pendente { color: #7a5b00; }
+.aviso-estado.enviado { color: var(--brand); }
+.aviso-estado.recusado { color: var(--error); }
+.aviso-erro { flex-basis: 100%; color: var(--error); font-size: 14px; }
+.destaque { font-weight: 700; }
+.sucesso-icone.guardado { background: #7a5b00; }
+
+[hidden] { display: none !important; }

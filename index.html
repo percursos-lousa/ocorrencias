@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#004e42">
+  <meta name="description" content="Avise a Câmara Municipal da Lousã de um problema num percurso pedestre.">
+  <title>Percursos da Lousã · Avisar de um problema</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icone-192.png">
+  <link rel="apple-touch-icon" href="icone-192.png">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="topo">
+    <img src="logo-lousa.png" alt="Câmara Municipal da Lousã" class="logo" width="88" height="79">
+    <div>
+      <p class="topo-sub">Percursos pedestres da Lousã</p>
+      <h1>Avisar de um problema</h1>
+    </div>
+  </header>
+
+  <main id="principal">
+    <section id="ecra-formulario">
+      <p class="intro">Viu algum problema no percurso? Tire uma foto, diga o que se passa e envie. A localização é registada automaticamente.</p>
+
+      <section id="painel-avisos" class="painel" hidden aria-labelledby="titulo-avisos">
+        <h2 id="titulo-avisos">Os seus avisos</h2>
+        <ul id="lista-avisos" class="avisos" aria-live="polite"></ul>
+        <button type="button" class="ligacao" id="botao-tentar" hidden>Tentar enviar agora</button>
+      </section>
+
+      <form id="formulario" novalidate>
+        <fieldset class="bloco">
+          <legend><span class="num">1</span> Fotos <span class="obrig">(obrigatório, até 3)</span></legend>
+          <p class="ajuda">Por respeito pela privacidade, não fotografe pessoas nem matrículas.</p>
+          <ul id="lista-fotos" class="fotos" aria-live="polite"></ul>
+          <label class="botao botao-sec" id="botao-foto">
+            <input type="file" id="campo-foto" accept="image/*" class="escondido">
+            <span id="texto-botao-foto">Tirar ou escolher foto</span>
+          </label>
+          <p class="erro" id="erro-fotos" hidden></p>
+        </fieldset>
+
+        <fieldset class="bloco">
+          <legend><span class="num">2</span> Qual é o problema? <span class="obrig">(obrigatório)</span></legend>
+          <div id="lista-problemas" class="opcoes"></div>
+          <p class="erro" id="erro-problema" hidden></p>
+        </fieldset>
+
+        <div class="bloco">
+          <label for="campo-percurso" class="legenda"><span class="num">3</span> Em que percurso? <span class="obrig">(obrigatório)</span></label>
+          <select id="campo-percurso" required>
+            <option value="">Escolha o percurso…</option>
+          </select>
+          <p class="erro" id="erro-percurso" hidden></p>
+        </div>
+
+        <div class="bloco">
+          <p class="legenda"><span class="num">4</span> Localização</p>
+          <div id="estado-gps" class="gps" role="status" aria-live="polite">
+            <span id="texto-gps">A obter a localização…</span>
+            <button type="button" id="botao-gps" class="ligacao" hidden>Tentar novamente</button>
+          </div>
+          <p class="ajuda">Para a localização ser a do problema, preencha este aviso no local.</p>
+        </div>
+
+        <div class="bloco">
+          <label for="campo-nota" class="legenda"><span class="num">5</span> Nota <span class="opc">(opcional)</span></label>
+          <textarea id="campo-nota" maxlength="500" rows="3" placeholder="Ex.: a árvore bloqueia o trilho a seguir à ponte."></textarea>
+          <p class="ajuda contador"><span id="contador-nota">0</span>/500</p>
+        </div>
+
+        <div class="bloco">
+          <label for="campo-email" class="legenda"><span class="num">6</span> O seu email <span class="opc">(opcional)</span></label>
+          <input type="email" id="campo-email" autocomplete="email" inputmode="email" maxlength="254" placeholder="nome@exemplo.pt">
+          <p class="ajuda">Só serve para o avisarmos quando o problema estiver resolvido. É apagado 30 dias depois.</p>
+          <p class="erro" id="erro-email" hidden></p>
+        </div>
+
+        <div class="armadilha" aria-hidden="true">
+          <label for="campo-website">Não preencha este campo</label>
+          <input type="text" id="campo-website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <p class="erro erro-geral" id="erro-geral" role="alert" hidden></p>
+        <button type="submit" class="botao botao-principal" id="botao-enviar">Enviar aviso</button>
+        <p class="ajuda rodape">Responsável pelos dados: Câmara Municipal da Lousã. Fotos e avisos são guardados durante 2 anos.</p>
+      </form>
+    </section>
+
+    <section id="ecra-sucesso" hidden tabindex="-1">
+      <div class="sucesso">
+        <p class="sucesso-icone" id="icone-sucesso" aria-hidden="true">✓</p>
+        <h2>Obrigado pelo aviso!</h2>
+        <div id="bloco-enviado">
+          <p>A Câmara recebeu a sua ocorrência com a referência</p>
+          <p class="referencia" id="referencia"></p>
+        </div>
+        <div id="bloco-guardado" hidden>
+          <p class="destaque" id="motivo-guardado">Está sem rede neste momento.</p>
+          <p>O aviso ficou guardado no telemóvel. Quando voltar a ter rede, abra de novo esta página e o aviso é enviado automaticamente.</p>
+          <p class="ajuda">Em alguns telemóveis Android, o envio acontece mesmo sem abrir a página.</p>
+        </div>
+        <p id="texto-email-sucesso" hidden>Vamos avisá-lo por email quando estiver resolvida.</p>
+        <button type="button" class="botao botao-principal" id="botao-novo">Avisar de outro problema</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="listas.js"></script>
+  <script src="fila.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
