@@ -362,6 +362,7 @@
       var pendentes = avisos.filter(function (a) { return a.estado === 'pendente'; }).length;
       $('painel-avisos').hidden = !avisos.length;
       $('botao-tentar').hidden = !pendentes;
+      $('botao-limpar').hidden = !avisos.some(function (a) { return a.estado === 'enviado'; });
       agendarNovaTentativa(pendentes);
     }).catch(function () {});
   }
@@ -430,6 +431,13 @@
   });
   $('botao-novo').addEventListener('click', recomecar);
   $('botao-tentar').addEventListener('click', function () { enviarFila(true); });
+  // Apaga deste telemóvel os avisos já enviados (os que esperam por rede ficam).
+  $('botao-limpar').addEventListener('click', function () {
+    FilaAvisos.listar().then(function (avisos) {
+      return avisos.filter(function (a) { return a.estado === 'enviado'; })
+        .reduce(function (c, a) { return c.then(function () { return FilaAvisos.apagar(a.id); }); }, Promise.resolve());
+    }).then(desenharAvisos);
+  });
   window.addEventListener('online', function () { enviarFila(true); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) enviarFila(false); });
   registarServiceWorker();

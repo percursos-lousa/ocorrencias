@@ -2,7 +2,7 @@
 // e envia os avisos pendentes quando a rede volta (Android/Chrome).
 importScripts('fila.js');
 
-var VERSAO = 'ocorrencias-v4';
+var VERSAO = 'ocorrencias-v5';
 var FICHEIROS = [
   './', 'index.html', 'estilos.css', 'app.js', 'fila.js', 'listas.js', 'config.js',
   'logo-lousa.png', 'icone-192.png', 'icone-512.png', 'manifest.webmanifest',
